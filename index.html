@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mohamed-Ali Sadiki | Civil Engineering Portfolio</title>
+    <script>
+        // Set language before the page paints (saved choice, else browser language)
+        (function () {
+            var saved = null;
+            try { saved = localStorage.getItem('lang'); } catch (e) {}
+            var lang = saved || ((navigator.language || 'en').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en');
+            document.documentElement.lang = lang;
+        })();
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0d47a1',
+                        secondary: '#1565c0',
+                        accent: '#2196f3',
+                        dark: '#0a2e5e',
+                        light: '#e3f2fd'
+                    },
+                    fontFamily: {
+                        inter: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+    <style>
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; }
+        [x-cloak] { display: none !important; }
+
+        /* ===== Language switch: show only the active language ===== */
+        html[lang="en"] .l-fr,
+        html[lang="fr"] .l-en { display: none !important; }
+
+        .lang-switch button { transition: all 0.2s ease; }
+        html[lang="en"] .lang-switch [data-lang="en"],
+        html[lang="fr"] .lang-switch [data-lang="fr"] {
+            background-color: #0d47a1;
+            color: #fff;
+        }
+
+        .nav-link { position: relative; }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #2196f3;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after { width: 100%; }
+        .skill-badge { transition: all 0.3s ease; }
+        .skill-badge:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .experience-card {
+            transition: all 0.3s ease;
+            border-left: 3px solid #0d47a1;
+        }
+        .experience-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+        }
+        .section-title {
+            position: relative;
+            display: inline-block;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 50%;
+            height: 3px;
+            background-color: #2196f3;
+        }
+
+        /* ===== Dark mode ===== */
+        html.dark body { background-color: #111827; color: #e5e7eb; }
+        html.dark .bg-white { background-color: #1f2937; }
+        html.dark .bg-gray-50 { background-color: #1f2937; }
+        html.dark .experience-card .bg-gray-50,
+        html.dark #education .bg-gray-50 { background-color: #273447; }
+        html.dark .text-gray-800 { color: #e5e7eb; }
+        html.dark .text-gray-600 { color: #9ca3af; }
+        html.dark .bg-gray-200 { background-color: #374151; }
+        html.dark .shadow-md { box-shadow: 0 4px 6px -1px rgba(0,0,0,0.3), 0 2px 4px -1px rgba(0,0,0,0.2); }
+        html.dark .experience-card { border-left-color: #2196f3; }
+        html.dark .text-primary { color: #64b5f6; }
+        html.dark .lang-switch { border-color: #4b5563; }
+        html.dark .lang-switch button { color: #d1d5db; }
+        html.dark #home .text-primary,
+        html.dark #contact .text-primary { color: #0d47a1; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-inter">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md fixed w-full z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <a href="#home" class="text-primary text-xl font-bold">Mohamed-Ali SADIKI</a>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="nav-link text-gray-600 hover:text-primary"><span class="l-en">Home</span><span class="l-fr">Accueil</span></a>
+                    <a href="#experience" class="nav-link text-gray-600 hover:text-primary"><span class="l-en">Experience</span><span class="l-fr">Expériences</span></a>
+                    <a href="#skills" class="nav-link text-gray-600 hover:text-primary"><span class="l-en">Skills</span><span class="l-fr">Compétences</span></a>
+                    <a href="#education" class="nav-link text-gray-600 hover:text-primary"><span class="l-en">Education</span><span class="l-fr">Formation</span></a>
+                    <a href="#contact" class="nav-link text-gray-600 hover:text-primary">Contact</a>
+                    <!-- Language switch -->
+                    <div class="lang-switch flex border border-gray-300 rounded-full overflow-hidden text-sm font-semibold" role="group" aria-label="Language">
+                        <button type="button" data-lang="en" class="px-3 py-1 text-gray-600" title="English">EN</button>
+                        <button type="button" data-lang="fr" class="px-3 py-1 text-gray-600" title="Français">FR</button>
+                    </div>
+                    <button id="darkModeToggle" class="text-gray-600 hover:text-primary focus:outline-none" aria-label="Dark mode">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+                <div class="md:hidden flex items-center gap-3">
+                    <div class="lang-switch flex border border-gray-300 rounded-full overflow-hidden text-xs font-semibold" role="group" aria-label="Language">
+                        <button type="button" data-lang="en" class="px-2.5 py-1 text-gray-600">EN</button>
+                        <button type="button" data-lang="fr" class="px-2.5 py-1 text-gray-600">FR</button>
+                    </div>
+                    <button id="mobile-menu-button" class="text-gray-600 hover:text-primary" aria-label="Menu">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white shadow-lg">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="#home" class="block px-3 py-2 rounded-md text-base font-medium text-gray-600 hover:text-primary hover:bg-gray-50"><span class="l-en">Home</span><span class="l-fr">Accueil</span></a>
+                <a href="#experience" class="block px-3 py-2 rounded-md text-base font-medium text-gray-600 hover:text-primary hover:bg-gray-50"><span class="l-en">Experience</span><span class="l-fr">Expériences</span></a>
+                <a href="#skills" class="block px-3 py-2 rounded-md text-base font-medium text-gray-600 hover:text-primary hover:bg-gray-50"><span class="l-en">Skills</span><span class="l-fr">Compétences</span></a>
+                <a href="#education" class="block px-3 py-2 rounded-md text-base font-medium text-gray-600 hover:text-primary hover:bg-gray-50"><span class="l-en">Education</span><span class="l-fr">Formation</span></a>
+                <a href="#contact" class="block px-3 py-2 rounded-md text-base font-medium text-gray-600 hover:text-primary hover:bg-gray-50">Contact</a>
+                <button id="mobileDarkModeToggle" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-gray-600 hover:text-primary hover:bg-gray-50 focus:outline-none"></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home" class="pt-24 pb-16 md:pt-32 md:pb-24 bg-gradient-to-br from-primary to-dark text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0">
+                    <h1 class="text-4xl md:text-5xl font-bold mb-4">Mohamed-Ali SADIKI</h1>
+                    <h2 class="text-xl md:text-2xl font-semibold mb-8 text-blue-300">
+                        <span class="l-en">State Engineer in Civil Engineering | Maritime &amp; Road Infrastructure | Planning &amp; Project Control</span>
+                        <span class="l-fr">Ingénieur d'État en Génie Civil | Infrastructures maritimes &amp; routières | Planification &amp; contrôle de projet</span>
+                    </h2>
+                    <p class="text-lg mb-8 max-w-2xl l-en">
+                        State Engineer in Civil Engineering specialized in maritime and road infrastructure, with solid experience in project control, planning (Primavera P6, Synchro 4D), site supervision and quality management on major port projects in Morocco. I optimize processes with digital tools (Excel, Power BI, VBA &amp; Python) to deliver reliable reporting and data-driven decisions.
+                    </p>
+                    <p class="text-lg mb-8 max-w-2xl l-fr">
+                        Ingénieur d'État en Génie Civil, spécialisé en infrastructures maritimes et routières, avec une solide expérience en pilotage de projets, planification (Primavera P6, Synchro 4D), suivi de chantier et management de la qualité sur de grands projets portuaires au Maroc. J'optimise les processus grâce aux outils digitaux (Excel, Power BI, VBA &amp; Python) pour un reporting fiable et des décisions fondées sur les données.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#contact" class="bg-accent hover:bg-blue-400 text-white px-6 py-3 rounded-lg font-medium transition duration-300"><span class="l-en">Contact Me</span><span class="l-fr">Me contacter</span></a>
+                        <div x-data="{ open: false }" class="relative inline-block text-left">
+                            <button @click="open = !open" class="bg-white hover:bg-gray-100 text-primary px-6 py-3 rounded-lg font-medium transition duration-200">
+                                <i class="fas fa-download mr-2"></i><span class="l-en">Download CV</span><span class="l-fr">Télécharger le CV</span>
+                            </button>
+                            <div x-show="open" x-cloak @click.away="open = false" x-transition
+                                 class="absolute mt-2 w-44 bg-white border border-gray-300 rounded-md shadow-lg z-20 overflow-hidden">
+                                <a href="https://drive.google.com/file/d/1tMlTv7-ROEwOTKPlvp4OTyL55dgWEFDA/view?usp=drive_link" target="_blank" rel="noopener"
+                                   class="block w-full px-4 py-2 text-left text-sm text-gray-600 hover:bg-accent hover:text-white transition-colors duration-150">
+                                    📄 <span class="l-en">English</span><span class="l-fr">Anglais</span>
+                                </a>
+                                <a href="https://drive.google.com/file/d/15nH1f1lABdgS1K4PHxPcECM2D6L3XGkn/view?usp=drive_link" target="_blank" rel="noopener"
+                                   class="block w-full px-4 py-2 text-left text-sm text-gray-600 hover:bg-accent hover:text-white transition-colors duration-150">
+                                    📄 <span class="l-en">French</span><span class="l-fr">Français</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:w-1/2 flex justify-center">
+                    <div class="relative -mt-6">
+                        <div class="bg-gray-200 border-2 border-dashed rounded-xl w-64 h-64 md:w-80 md:h-80 flex items-center justify-center overflow-hidden">
+                            <img src="profile.jpg" alt="Mohamed-Ali Sadiki" class="w-full h-full object-cover rounded-xl">
+                        </div>
+                        <div class="absolute -bottom-4 -right-4 bg-accent text-white px-4 py-2 rounded-lg shadow-lg">
+                            <p><span class="l-en">Open to Work</span><span class="l-fr">Ouvert aux opportunités</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Info Section -->
+    <section class="py-8 bg-light text-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap justify-center gap-6 md:gap-10">
+                <div class="flex items-center">
+                    <i class="fas fa-envelope text-accent text-xl mr-3"></i>
+                    <span>mohamedali.sadiki1@gmail.com</span>
+                </div>
+                <div class="flex items-center">
+                    <i class="fas fa-phone text-accent text-xl mr-3"></i>
+                    <span>+212 708-179-799</span>
+                </div>
+                <div class="flex items-center">
+                    <i class="fas fa-map-marker-alt text-accent text-xl mr-3"></i>
+                    <span>Boulevard Mohamed V NR 27 Tarmast, Goulmima, Er-Rachidia</span>
+                </div>
+                <div class="flex items-center">
+                    <i class="fas fa-id-card text-accent text-xl mr-3"></i>
+                    <span><span class="l-en">Driving License: B</span><span class="l-fr">Permis de conduire : B</span></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h2 class="text-3xl font-bold mb-12 section-title"><span class="l-en">Professional Experience</span><span class="l-fr">Expériences professionnelles</span></h2>
+            </div>
+
+            <div class="space-y-10">
+
+                <!-- 1. Site Engineer – SGTM-SOMAGEC – Safi-Atlantic -->
+                <div class="experience-card bg-white p-6 rounded-lg shadow-md">
+                    <div class="flex flex-col md:flex-row md:justify-between md:items-center mb-4">
+                        <div>
+                            <h3 class="text-xl font-bold text-primary"><span class="l-en">Site Engineer</span><span class="l-fr">Ingénieur Travaux</span></h3>
+                            <p class="text-lg font-semibold"><span class="l-en">SGTM-SOMAGEC Group – Port of Safi-Atlantic ($300M)</span><span class="l-fr">Groupement SGTM-SOMAGEC – Port de Safi-Atlantique (300 M$)</span></p>
+                        </div>
+                        <span class="mt-2 md:mt-0 bg-accent text-white px-3 py-1 rounded-full text-sm whitespace-nowrap"><span class="l-en">01 April 2026 – Present</span><span class="l-fr">01 avril 2026 – Aujourd'hui</span></span>
+                    </div>
+                    <ul class="list-disc pl-5 space-y-2 l-en">
+                        <li>Technical monitoring and supervision of the construction of three block-work quays</li>
+                        <li>Participation in site meetings</li>
+                        <li>Implementation of productivity monitoring tools</li>
+                        <li>Development of procedures and method statements</li>
+                        <li>Preparing, updating and managing the works execution schedule in line with contractual deadlines</li>
+                        <li>Monitoring of procurement and site supplies to ensure continuity of works</li>
+                    </ul>
+                    <ul class="list-disc pl-5 space-y-2 l-fr">
+                        <li>Suivi technique et supervision des travaux de construction de trois quais sur blocs</li>
+                        <li>Participation aux réunions de chantier</li>
+                        <li>Mise en œuvre d'outils de suivi de la productivité</li>
+                        <li>Élaboration des procédures et modes opératoires</li>
+                        <li>Élaborer, actualiser et piloter le planning d'exécution des travaux dans le respect des délais contractuels</li>
+                        <li>Suivi des approvisionnements et des fournitures de chantier pour garantir la continuité des travaux</li>
+                    </ul>
+                </div>
+
+                <!-- 2. Planning & Project Control Engineer – ARCHIRODON -->
+                <div x-data="{ open: false }" class="experience-card bg-white p-6 rounded-lg shadow-md cursor-pointer" @click="open = !open">
+                    <div class="flex flex-col md:flex-row md:justify-between md:items-center mb-4">
+                        <div>
+                            <h3 class="text-xl font-bold text-primary"><span class="l-en">Planning &amp; Project Control Engineer</span><span class="l-fr">Ingénieur Planning &amp; Contrôle de Projet</span></h3>
+                            <p class="text-lg font-semibold"><span class="l-en">ARCHIRODON – New Phosphate Port, Laâyoune ($500M)</span><span class="l-fr">ARCHIRODON – Nouveau Port Phosphatier, Laâyoune (500 M$)</span></p>
+                        </div>
+                        <span class="mt-2 md:mt-0 bg-accent text-white px-3 py-1 rounded-full text-sm whitespace-nowrap"><span class="l-en">08 Oct 2024 – 01 Apr 2026</span><span class="l-fr">08 oct. 2024 – 01 avr. 2026</span></span>
+                    </div>
+                    <ul class="list-disc pl-5 space-y-2 mt-4 l-en">
+                        <li>Reports and dashboards for monitoring work progress</li>
+                        <li>Preparation of progress measurements (attachments) in line with contractual requirements</li>
+                        <li>Technical and administrative monitoring of three major packages of the maritime project (Trestle bridge, Main and Secondary breakwater with a floating pontoon, Seawater intake)</li>
+                        <li>Participation in site meetings</li>
+                        <li>Planning support and continuous schedule updates</li>
+                        <li>Implementation of productivity monitoring tools</li>
+                        <li>Analysis of weather and marine constraints for work planning</li>
+                        <li>Big Data analysis and visualization for decision support</li>
+                    </ul>
+                    <ul class="list-disc pl-5 space-y-2 mt-4 l-fr">
+                        <li>Mise en place de rapports et tableaux de bord pour le suivi de l'avancement des travaux</li>
+                        <li>Élaboration des attachements conformément aux exigences contractuelles</li>
+                        <li>Suivi technique et administratif de trois lots majeurs du projet maritime (Pont, Digue principale et secondaire avec un ponton flottant, Prise d'eau de mer)</li>
+                        <li>Participation aux réunions de chantier</li>
+                        <li>Assistance à la planification et mise à jour continue du planning</li>
+                        <li>Mise en œuvre d'outils de suivi de la productivité</li>
+                        <li>Analyse des contraintes météo-marines pour la planification des travaux</li>
+                        <li>Analyse de données (Big Data) et visualisations pour l'aide à la décision</li>
+                    </ul>
+
+                    <div x-show="open" x-cloak x-transition>
+                        <div class="bg-gray-50 p-6 mt-6 rounded-lg shadow-inner l-en">
+                            <h3 class="text-xl font-semibold text-primary mb-2">New Phosphate Port Construction Project Overview ($500M EPC)</h3>
+                            <p class="mb-4">The New Phosphate Port is a major infrastructure project composed of the following components:</p>
+                            <h4 class="font-semibold mt-4 mb-2 underline">1. Breakwater Structure</h4>
+                            <ul class="list-disc pl-5 space-y-1 mb-2">
+                                <li>Caisson breakwater, ~950 meters long</li>
+                                <li>Dual-purpose: quay for 2 vessels (solid &amp; liquid bulk handling)</li>
+                            </ul>
+                            <h4 class="font-semibold mt-4 mb-2 underline">2. Access Infrastructure</h4>
+                            <ul class="list-disc pl-5 space-y-1 mb-2">
+                                <li>Trestle bridge: ~3,170 meters long</li>
+                                <li>Onshore ground access ramp</li>
+                                <li>Floating service quay with two access footbridges</li>
+                            </ul>
+                            <h4 class="font-semibold mt-4 mb-2 underline">3. Marine Works</h4>
+                            <ul class="list-disc pl-5 space-y-1 mb-2">
+                                <li>Dredging, desilting, and rock excavation for the access channel and turning basin</li>
+                                <li>Mooring/berthing equipment: bollards, fenders, ladders</li>
+                                <li>Navigation aids supply &amp; installation</li>
+                            </ul>
+                            <h4 class="font-semibold mt-4 mb-2 underline">4. Seawater Intake System</h4>
+                            <ul class="list-disc pl-5 space-y-1 mb-2">
+                                <li>Two submerged intake pipes</li>
+                                <li>Intake header at approx. -10 m CD</li>
+                                <li>Booster well (pumping station) near the shoreline</li>
+                            </ul>
+                        </div>
+                        <div class="bg-gray-50 p-6 mt-6 rounded-lg shadow-inner l-fr">
+                            <h3 class="text-xl font-semibold text-primary mb-2">Présentation du projet Nouveau Port Phosphatier (EPC 500 M$)</h3>
+                            <p class="mb-4">Le Nouveau Port Phosphatier est un projet d'infrastructure majeur composé des ouvrages suivants :</p>
+                            <h4 class="font-semibold mt-4 mb-2 underline">1. Digue</h4>
+                            <ul class="list-disc pl-5 space-y-1 mb-2">
+                                <li>Digue à caissons d'environ 950 mètres</li>
+                                <li>Double fonction : quai pour 2 navires (vracs solides et liquides)</li>
+                            </ul>
+                            <h4 class="font-semibold mt-4 mb-2 underline">2. Ouvrages d'accès</h4>
+                            <ul class="list-disc pl-5 space-y-1 mb-2">
+                                <li>Pont (estacade) d'environ 3 170 mètres</li>
+                                <li>Rampe d'accès terrestre</li>
+                                <li>Quai de service flottant avec deux passerelles d'accès</li>
+                            </ul>
+                            <h4 class="font-semibold mt-4 mb-2 underline">3. Travaux maritimes</h4>
+                            <ul class="list-disc pl-5 space-y-1 mb-2">
+                                <li>Dragage, désenvasement et déroctage du chenal d'accès et du cercle d'évitage</li>
+                                <li>Équipements d'amarrage et d'accostage : bollards, défenses, échelles</li>
+                                <li>Fourniture et installation des aides à la navigation</li>
+                            </ul>
+                            <h4 class="font-semibold mt-4 mb-2 underline">4. Prise d'eau de mer</h4>
+                            <ul class="list-disc pl-5 space-y-1 mb-2">
+                                <li>Deux conduites d'aspiration immergées</li>
+                                <li>Tête de prise à environ -10 m CM</li>
+                                <li>Puits de reprise (station de pompage) près du rivage</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 flex justify-end">
+                        <button @click.stop="open = !open" class="text-accent font-medium hover:underline focus:outline-none">
+                            <span x-show="!open"><span class="l-en">View More ▼</span><span class="l-fr">Voir plus ▼</span></span>
+                            <span x-show="open" x-cloak><span class="l-en">View Less ▲</span><span class="l-fr">Voir moins ▲</span></span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 3. Quality Engineer – STFA-SGTM – Nador West Med -->
+                <div x-data="{ open: false }" class="experience-card bg-white p-6 rounded-lg shadow-md cursor-pointer" @click="open = !open">
+                    <div class="flex flex-col md:flex-row md:justify-between md:items-center mb-4">
+                        <div>
+                            <h3 class="text-xl font-bold text-primary"><span class="l-en">Quality Engineer</span><span class="l-fr">Ingénieur Qualité</span></h3>
+                            <p class="text-lg font-semibold"><span class="l-en">STFA-SGTM Group – Port Nador West Med ($800M)</span><span class="l-fr">Groupement STFA-SGTM – Port Nador West Med (800 M$)</span></p>
+                        </div>
+                        <span class="mt-2 md:mt-0 bg-accent text-white px-3 py-1 rounded-full text-sm whitespace-nowrap"><span class="l-en">01 June – 03 October 2024</span><span class="l-fr">01 juin – 03 octobre 2024</span></span>
+                    </div>
+                    <ul class="list-disc pl-5 space-y-2 mt-4 l-en">
+                        <li>Monitoring of superstructure works for the caisson breakwater and treatment of concrete anomalies</li>
+                        <li>Preparation of execution documentation (as-built drawings)</li>
+                        <li>Python automation for repetitive documentation tasks</li>
+                    </ul>
+                    <ul class="list-disc pl-5 space-y-2 mt-4 l-fr">
+                        <li>Suivi des travaux de superstructure de la digue à caissons et traitement des anomalies du béton</li>
+                        <li>Préparation de la documentation d'exécution (plans de récolement)</li>
+                        <li>Automatisation Python des tâches de documentation répétitives</li>
+                    </ul>
+
+                    <div x-show="open" x-cloak x-transition>
+                        <div class="bg-gray-50 p-6 mt-6 rounded-lg shadow-inner l-en">
+                            <h3 class="text-xl font-semibold text-primary mb-2">Nador West Med Port Project Overview ($800M)</h3>
+                            <p class="mb-4">The Nador West Med Port is a major infrastructure project composed of the following components:</p>
+                            <h4 class="font-semibold mt-4 mb-2 underline">1. Protection Structures</h4>
+                            <ul class="list-disc pl-5 space-y-1 mb-4">
+                                <li>Main breakwater (rubble mound &amp; 130 caissons): 4,200 m</li>
+                                <li>Secondary rubble mound breakwater: 1,200 m</li>
+                                <li>Overall protection: ~5.4 km, reaching -35 m ZH</li>
+                                <li>Enclosed water area: 250 hectares (turning circle at -22 m ZH)</li>
+                            </ul>
+                            <h4 class="font-semibold mt-4 mb-2 underline">2. Berthing Structures</h4>
+                            <ul class="list-disc pl-5 space-y-1 mb-4">
+                                <li>East &amp; West container terminals on piles: 2,960 m total (at -20 m ZH)</li>
+                                <li>500 m wide dock basin between terminals</li>
+                                <li>East yard: 76 ha | West yard: 62 ha</li>
+                                <li>3 oil berths (along the breakwater): 118 m each</li>
+                                <li>1 specialized bulk berth (on piles at -20 m ZH)</li>
+                                <li>1 service quay: 360 m (depth: -7 m ZH)</li>
+                            </ul>
+                            <h4 class="font-semibold mt-4 mb-2 underline">3. Nautical Access</h4>
+                            <p class="mb-4">Access via a 1,400 m long navigation channel at -22 m ZH (SSW–NNE orientation).</p>
+                            <h4 class="font-semibold mt-4 mb-2 underline">4. Quay Equipment</h4>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li>Mooring bollards &amp; quick-release hooks</li>
+                                <li>Fenders, ladders, tie-downs for gantry cranes</li>
+                                <li>Gantry cranes, loading arms, and additional lifting equipment</li>
+                            </ul>
+                        </div>
+                        <div class="bg-gray-50 p-6 mt-6 rounded-lg shadow-inner l-fr">
+                            <h3 class="text-xl font-semibold text-primary mb-2">Présentation du projet Port Nador West Med (800 M$)</h3>
+                            <p class="mb-4">Le port Nador West Med est un projet d'infrastructure majeur composé des ouvrages suivants :</p>
+                            <h4 class="font-semibold mt-4 mb-2 underline">1. Ouvrages de protection</h4>
+                            <ul class="list-disc pl-5 space-y-1 mb-4">
+                                <li>Digue principale (à talus et 130 caissons) : 4 200 m</li>
+                                <li>Digue secondaire à talus : 1 200 m</li>
+                                <li>Protection totale : ~5,4 km, jusqu'à -35 m ZH</li>
+                                <li>Plan d'eau abrité : 250 hectares (cercle d'évitage à -22 m ZH)</li>
+                            </ul>
+                            <h4 class="font-semibold mt-4 mb-2 underline">2. Ouvrages d'accostage</h4>
+                            <ul class="list-disc pl-5 space-y-1 mb-4">
+                                <li>Terminaux à conteneurs Est et Ouest sur pieux : 2 960 m au total (à -20 m ZH)</li>
+                                <li>Darse de 500 m de large entre les terminaux</li>
+                                <li>Terre-plein Est : 76 ha | Terre-plein Ouest : 62 ha</li>
+                                <li>3 postes pétroliers (le long de la digue) : 118 m chacun</li>
+                                <li>1 poste vraquier spécialisé (sur pieux à -20 m ZH)</li>
+                                <li>1 quai de servitude : 360 m (profondeur : -7 m ZH)</li>
+                            </ul>
+                            <h4 class="font-semibold mt-4 mb-2 underline">3. Accès nautique</h4>
+                            <p class="mb-4">Accès par un chenal de navigation de 1 400 m à -22 m ZH (orientation SSO–NNE).</p>
+                            <h4 class="font-semibold mt-4 mb-2 underline">4. Équipements de quai</h4>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li>Bollards d'amarrage et crochets à largage rapide</li>
+                                <li>Défenses, échelles, ancrages de portiques</li>
+                                <li>Portiques, bras de chargement et autres équipements de levage</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 flex justify-end">
+                        <button @click.stop="open = !open" class="text-accent font-medium hover:underline focus:outline-none">
+                            <span x-show="!open"><span class="l-en">View More ▼</span><span class="l-fr">Voir plus ▼</span></span>
+                            <span x-show="open" x-cloak><span class="l-en">View Less ▲</span><span class="l-fr">Voir moins ▲</span></span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 4. End-of-Studies Project (PFE) – STFA-SGTM -->
+                <div class="experience-card bg-white p-6 rounded-lg shadow-md">
+                    <div class="flex flex-col md:flex-row md:justify-between md:items-center mb-4">
+                        <div>
+                            <h3 class="text-xl font-bold text-primary"><span class="l-en">End-of-Studies Project (PFE)</span><span class="l-fr">Projet de Fin d'Études (PFE)</span></h3>
+                            <p class="text-lg font-semibold"><span class="l-en">STFA-SGTM Group – Port Nador West Med</span><span class="l-fr">Groupement STFA-SGTM – Port Nador West Med</span></p>
+                        </div>
+                        <span class="mt-2 md:mt-0 bg-accent text-white px-3 py-1 rounded-full text-sm whitespace-nowrap"><span class="l-en">01 February – 01 June 2024</span><span class="l-fr">01 février – 01 juin 2024</span></span>
+                    </div>
+                    <ul class="list-disc pl-5 space-y-2 l-en">
+                        <li>Comparative analysis of caisson stability for the main caisson breakwater of the NWM port: rectangular vs. quadrilobe models</li>
+                        <li>Monitoring of superstructure works on the main caisson breakwater</li>
+                        <li>As-built file preparation and Python automation of repetitive tasks</li>
+                        <li>Development, implementation and monitoring of quality procedures</li>
+                        <li>Proactive non-conformity management: root-cause identification, corrective and preventive actions</li>
+                    </ul>
+                    <ul class="list-disc pl-5 space-y-2 l-fr">
+                        <li>Analyse comparative de la stabilité des caissons de la digue principale du port NWM : modèles rectangulaires et quadrilobés</li>
+                        <li>Suivi des travaux de superstructure de la digue principale à caissons</li>
+                        <li>Suivi du dossier de récolement et automatisation des tâches répétitives avec Python</li>
+                        <li>Développement, mise en place et suivi des procédures qualité</li>
+                        <li>Gestion proactive des non-conformités : identification des causes profondes, actions correctives et préventives</li>
+                    </ul>
+                </div>
+
+                <!-- 5. Annual Project (PFA) – BTP Consulting -->
+                <div class="experience-card bg-white p-6 rounded-lg shadow-md">
+                    <div class="flex flex-col md:flex-row md:justify-between md:items-center mb-4">
+                        <div>
+                            <h3 class="text-xl font-bold text-primary"><span class="l-en">Annual Engineering Project (PFA)</span><span class="l-fr">Projet de Fin d'Année (PFA)</span></h3>
+                            <p class="text-lg font-semibold"><span class="l-en">BTP Consulting</span><span class="l-fr">Société BTP Consulting</span></p>
+                        </div>
+                        <span class="mt-2 md:mt-0 bg-accent text-white px-3 py-1 rounded-full text-sm whitespace-nowrap"><span class="l-en">27 February – 06 June 2023</span><span class="l-fr">27 février – 06 juin 2023</span></span>
+                    </div>
+                    <ul class="list-disc pl-5 space-y-2 l-en">
+                        <li>Design study for the construction of a road link</li>
+                        <li>Hydrological and hydraulic study</li>
+                        <li>Pavement structure design</li>
+                        <li>Structural design of a box culvert using Robot Structural Analysis</li>
+                    </ul>
+                    <ul class="list-disc pl-5 space-y-2 l-fr">
+                        <li>Étude de construction d'une liaison routière</li>
+                        <li>Étude hydrologique et hydraulique</li>
+                        <li>Dimensionnement du corps de chaussée</li>
+                        <li>Dimensionnement structural d'un dalot à l'aide de Robot Structural Analysis</li>
+                    </ul>
+                </div>
+
+                <!-- 6. Internship – T.R.E.C.Q. -->
+                <div class="experience-card bg-white p-6 rounded-lg shadow-md">
+                    <div class="flex flex-col md:flex-row md:justify-between md:items-center mb-4">
+                        <div>
+                            <h3 class="text-xl font-bold text-primary"><span class="l-en">Application Internship</span><span class="l-fr">Stage d'application</span></h3>
+                            <p class="text-lg font-semibold"><span class="l-en">T.R.E.C.Q. (Transafric Studies, Control and Quality)</span><span class="l-fr">T.R.E.C.Q. (Transafric Études Contrôle et Qualité)</span></p>
+                        </div>
+                        <span class="mt-2 md:mt-0 bg-accent text-white px-3 py-1 rounded-full text-sm whitespace-nowrap"><span class="l-en">04 – 25 August 2022</span><span class="l-fr">04 – 25 août 2022</span></span>
+                    </div>
+                    <ul class="list-disc pl-5 space-y-2 l-en">
+                        <li>Performing laboratory tests on concrete and bitumen</li>
+                        <li>Introduction to geotechnical studies</li>
+                    </ul>
+                    <ul class="list-disc pl-5 space-y-2 l-fr">
+                        <li>Réalisation de différents essais de laboratoire (béton, bitume)</li>
+                        <li>Notions sur l'étude géotechnique</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h2 class="text-3xl font-bold mb-12 section-title"><span class="l-en">Technical Skills</span><span class="l-fr">Compétences techniques</span></h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Engineering Software -->
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-bold text-primary mb-6 flex items-center">
+                        <i class="fas fa-drafting-compass mr-3"></i>
+                        <span class="l-en">Engineering &amp; BIM Software</span><span class="l-fr">Logiciels d'ingénierie &amp; BIM</span>
+                    </h3>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="skill-badge bg-secondary text-white px-4 py-2 rounded-full">AutoCAD</span>
+                        <span class="skill-badge bg-secondary text-white px-4 py-2 rounded-full">Robot Structural Analysis</span>
+                        <span class="skill-badge bg-secondary text-white px-4 py-2 rounded-full">Revit</span>
+                        <span class="skill-badge bg-secondary text-white px-4 py-2 rounded-full">Dynamo</span>
+                        <span class="skill-badge bg-secondary text-white px-4 py-2 rounded-full">Covadis</span>
+                        <span class="skill-badge bg-secondary text-white px-4 py-2 rounded-full">Plaxis</span>
+                    </div>
+                </div>
+
+                <!-- Planning -->
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-bold text-primary mb-6 flex items-center">
+                        <i class="fas fa-calendar-alt mr-3"></i>
+                        <span class="l-en">Planning &amp; Project Control</span><span class="l-fr">Planification &amp; contrôle de projet</span>
+                    </h3>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="skill-badge bg-secondary text-white px-4 py-2 rounded-full">Primavera P6</span>
+                        <span class="skill-badge bg-secondary text-white px-4 py-2 rounded-full">Synchro 4D</span>
+                        <span class="skill-badge bg-secondary text-white px-4 py-2 rounded-full">MS Project</span>
+                    </div>
+                </div>
+
+                <!-- Office & Data -->
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-bold text-primary mb-6 flex items-center">
+                        <i class="fas fa-chart-line mr-3"></i>
+                        <span class="l-en">Data Analysis &amp; Automation</span><span class="l-fr">Analyse de données &amp; automatisation</span>
+                    </h3>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="skill-badge bg-secondary text-white px-4 py-2 rounded-full"><span class="l-en">Advanced Excel</span><span class="l-fr">Excel avancé</span></span>
+                        <span class="skill-badge bg-secondary text-white px-4 py-2 rounded-full">Power BI</span>
+                        <span class="skill-badge bg-secondary text-white px-4 py-2 rounded-full">Power Query</span>
+                        <span class="skill-badge bg-secondary text-white px-4 py-2 rounded-full">VBA</span>
+                        <span class="skill-badge bg-secondary text-white px-4 py-2 rounded-full">Python</span>
+                        <span class="skill-badge bg-secondary text-white px-4 py-2 rounded-full">Word &amp; PowerPoint</span>
+                    </div>
+                </div>
+
+                <!-- Professional Skills -->
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-bold text-primary mb-6 flex items-center">
+                        <i class="fas fa-users mr-3"></i>
+                        <span class="l-en">Professional Skills</span><span class="l-fr">Compétences professionnelles</span>
+                    </h3>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="skill-badge bg-secondary text-white px-4 py-2 rounded-full"><span class="l-en">Project Control</span><span class="l-fr">Contrôle de projet</span></span>
+                        <span class="skill-badge bg-secondary text-white px-4 py-2 rounded-full"><span class="l-en">Construction Supervision</span><span class="l-fr">Suivi de chantier</span></span>
+                        <span class="skill-badge bg-secondary text-white px-4 py-2 rounded-full"><span class="l-en">Quality Management</span><span class="l-fr">Management de la qualité</span></span>
+                        <span class="skill-badge bg-secondary text-white px-4 py-2 rounded-full"><span class="l-en">Contract Measurements</span><span class="l-fr">Attachements</span></span>
+                        <span class="skill-badge bg-secondary text-white px-4 py-2 rounded-full"><span class="l-en">Structural Analysis</span><span class="l-fr">Calcul de structures</span></span>
+                        <span class="skill-badge bg-secondary text-white px-4 py-2 rounded-full"><span class="l-en">Technical Documentation</span><span class="l-fr">Documentation technique</span></span>
+                    </div>
+                </div>
+
+                <!-- Languages -->
+                <div class="bg-white p-6 rounded-lg shadow-md md:col-span-2">
+                    <h3 class="text-xl font-bold text-primary mb-6 flex items-center">
+                        <i class="fas fa-language mr-3"></i>
+                        <span class="l-en">Languages</span><span class="l-fr">Langues</span>
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span><span class="l-en">Arabic</span><span class="l-fr">Arabe</span></span>
+                                <span><span class="l-en">Native</span><span class="l-fr">Maternelle</span></span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                <div class="bg-secondary h-2.5 rounded-full" style="width: 100%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span><span class="l-en">English</span><span class="l-fr">Anglais</span></span>
+                                <span>C1</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                <div class="bg-secondary h-2.5 rounded-full" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span><span class="l-en">French</span><span class="l-fr">Français</span></span>
+                                <span>B2</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                <div class="bg-secondary h-2.5 rounded-full" style="width: 75%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h2 class="text-3xl font-bold mb-12 section-title"><span class="l-en">Education</span><span class="l-fr">Formation</span></h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-gray-50 p-6 rounded-lg border-l-4 border-primary">
+                    <h3 class="text-xl font-bold text-primary"><span class="l-en">State Engineer in Civil Engineering</span><span class="l-fr">Ingénieur d'État en Génie Civil</span></h3>
+                    <p class="text-lg font-semibold mb-2"><span class="l-en">National School of Applied Sciences of Agadir (ENSA)</span><span class="l-fr">École Nationale des Sciences Appliquées d'Agadir (ENSA)</span></p>
+                    <p class="text-accent mb-4">2019–2024</p>
+                    <ul class="list-disc pl-5 space-y-1 l-en">
+                        <li>2-year preparatory cycle (2019–2021)</li>
+                        <li>3-year engineering program in Civil Engineering (2021–2024)</li>
+                    </ul>
+                    <ul class="list-disc pl-5 space-y-1 l-fr">
+                        <li>2 ans de cycle préparatoire (2019–2021)</li>
+                        <li>3 ans de cycle ingénieur, option Génie Civil (2021–2024)</li>
+                    </ul>
+                </div>
+
+                <div class="bg-gray-50 p-6 rounded-lg border-l-4 border-primary">
+                    <h3 class="text-xl font-bold text-primary"><span class="l-en">Baccalaureate</span><span class="l-fr">Baccalauréat</span></h3>
+                    <p class="text-lg font-semibold mb-2"><span class="l-en">Mohamed V High School, Goulmima</span><span class="l-fr">Lycée Mohamed V, Goulmima</span></p>
+                    <p class="text-accent mb-4">2019</p>
+                    <p><span class="l-en">Option: Physical Sciences</span><span class="l-fr">Option : Sciences Physiques</span></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 bg-gradient-to-br from-primary to-dark text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h2 class="text-3xl font-bold mb-12 section-title"><span class="l-en">Get In Touch</span><span class="l-fr">Me contacter</span></h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <div>
+                    <h3 class="text-xl font-bold mb-6"><span class="l-en">Contact Information</span><span class="l-fr">Coordonnées</span></h3>
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <i class="fas fa-envelope mt-1 mr-4 text-accent"></i>
+                            <div>
+                                <p class="font-semibold">Email</p>
+                                <p>mohamedali.sadiki1@gmail.com</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fas fa-phone mt-1 mr-4 text-accent"></i>
+                            <div>
+                                <p class="font-semibold"><span class="l-en">Phone</span><span class="l-fr">Téléphone</span></p>
+                                <p>+212 708-179-799</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-4 text-accent"></i>
+                            <div>
+                                <p class="font-semibold"><span class="l-en">Address</span><span class="l-fr">Adresse</span></p>
+                                <p>Boulevard Mohamed V NR 27 Tarmast, Goulmima, Er-Rachidia</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-10">
+                        <h3 class="text-xl font-bold mb-6"><span class="l-en">Professional Profiles</span><span class="l-fr">Profils professionnels</span></h3>
+                        <div class="flex space-x-4">
+                            <a href="https://www.linkedin.com/in/mohamed-ali-sadiki" target="_blank" rel="noopener" aria-label="LinkedIn" class="bg-white text-primary w-12 h-12 rounded-full flex items-center justify-center hover:bg-gray-200 transition duration-300">
+                                <i class="fab fa-linkedin-in text-xl"></i>
+                            </a>
+                            <a href="mailto:mohamedali.sadiki1@gmail.com" aria-label="Email" class="bg-white text-primary w-12 h-12 rounded-full flex items-center justify-center hover:bg-gray-200 transition duration-300">
+                                <i class="fas fa-envelope"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <form action="https://formspree.io/f/xdkdogqn" method="POST" class="space-y-6">
+                        <div>
+                            <label for="name" class="block mb-2"><span class="l-en">Full Name</span><span class="l-fr">Nom complet</span></label>
+                            <input type="text" name="name" id="name" required class="w-full px-4 py-3 rounded-lg bg-white bg-opacity-10 border border-white border-opacity-30 focus:outline-none focus:ring-2 focus:ring-accent">
+                        </div>
+                        <div>
+                            <label for="email" class="block mb-2"><span class="l-en">Email Address</span><span class="l-fr">Adresse e-mail</span></label>
+                            <input type="email" name="email" id="email" required class="w-full px-4 py-3 rounded-lg bg-white bg-opacity-10 border border-white border-opacity-30 focus:outline-none focus:ring-2 focus:ring-accent">
+                        </div>
+                        <div>
+                            <label for="subject" class="block mb-2"><span class="l-en">Subject</span><span class="l-fr">Objet</span></label>
+                            <input type="text" name="subject" id="subject" required class="w-full px-4 py-3 rounded-lg bg-white bg-opacity-10 border border-white border-opacity-30 focus:outline-none focus:ring-2 focus:ring-accent">
+                        </div>
+                        <div>
+                            <label for="message" class="block mb-2">Message</label>
+                            <textarea name="message" id="message" rows="5" required class="w-full px-4 py-3 rounded-lg bg-white bg-opacity-10 border border-white border-opacity-30 focus:outline-none focus:ring-2 focus:ring-accent"></textarea>
+                        </div>
+                        <input type="hidden" name="language" id="formLang" value="en">
+                        <button type="submit" class="bg-accent hover:bg-blue-400 text-white px-6 py-3 rounded-lg font-medium w-full transition duration-300"><span class="l-en">Send Message</span><span class="l-fr">Envoyer le message</span></button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 bg-dark text-gray-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <p>&copy; <span id="year">2026</span> Mohamed-Ali Sadiki. <span class="l-en">All rights reserved.</span><span class="l-fr">Tous droits réservés.</span></p>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="https://www.linkedin.com/in/mohamed-ali-sadiki" target="_blank" rel="noopener" aria-label="LinkedIn" class="hover:text-accent transition duration-300">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="mailto:mohamedali.sadiki1@gmail.com" aria-label="Email" class="hover:text-accent transition duration-300">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ===== Mobile menu =====
+        document.getElementById('mobile-menu-button').addEventListener('click', function () {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+        document.querySelectorAll('#mobile-menu a').forEach(function (link) {
+            link.addEventListener('click', function () {
+                document.getElementById('mobile-menu').classList.add('hidden');
+            });
+        });
+
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // ===== Language switch (EN / FR) =====
+        var TITLES = {
+            en: 'Mohamed-Ali Sadiki | Civil Engineering Portfolio',
+            fr: 'Mohamed-Ali Sadiki | Portfolio Génie Civil'
+        };
+        function setLanguage(lang) {
+            document.documentElement.lang = lang;
+            document.title = TITLES[lang];
+            document.getElementById('formLang').value = lang;
+            try { localStorage.setItem('lang', lang); } catch (e) {}
+        }
+        document.querySelectorAll('.lang-switch button').forEach(function (btn) {
+            btn.addEventListener('click', function () { setLanguage(btn.dataset.lang); });
+        });
+        setLanguage(document.documentElement.lang === 'fr' ? 'fr' : 'en');
+
+        // ===== Dark mode =====
+        var darkModeToggle = document.getElementById('darkModeToggle');
+        var mobileDarkModeToggle = document.getElementById('mobileDarkModeToggle');
+
+        function renderDarkButtons(isDark) {
+            darkModeToggle.innerHTML = isDark ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+            mobileDarkModeToggle.innerHTML = isDark
+                ? '<i class="fas fa-sun mr-2"></i><span class="l-en">Light Mode</span><span class="l-fr">Mode clair</span>'
+                : '<i class="fas fa-moon mr-2"></i><span class="l-en">Dark Mode</span><span class="l-fr">Mode sombre</span>';
+        }
+        function toggleDarkMode() {
+            var isDark = document.documentElement.classList.toggle('dark');
+            renderDarkButtons(isDark);
+            try { localStorage.setItem('darkMode', isDark ? 'enabled' : 'disabled'); } catch (e) {}
+        }
+
+        var savedDark = null;
+        try { savedDark = localStorage.getItem('darkMode'); } catch (e) {}
+        if (savedDark === 'enabled') document.documentElement.classList.add('dark');
+        renderDarkButtons(document.documentElement.classList.contains('dark'));
+
+        darkModeToggle.addEventListener('click', toggleDarkMode);
+        mobileDarkModeToggle.addEventListener('click', toggleDarkMode);
+    </script>
+</body>
+</html>
